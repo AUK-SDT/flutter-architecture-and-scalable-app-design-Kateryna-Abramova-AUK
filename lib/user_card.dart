@@ -16,27 +16,26 @@ class UserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OpenContainer(
-      onClosed: (_) => onExpand(), // Updates state on close
+      onClosed: (data) => onExpand(),
       transitionDuration: const Duration(milliseconds: 600),
       closedElevation: 2,
       closedShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15),
       ),
-      openBuilder: (context, _) => UserDetailView(userName: userName),
-      closedBuilder: (context, openContainer) => GestureDetector(
+      openBuilder: (context, closeContainer) =>
+          UserDetailView(userName: userName),
+      closedBuilder: (context, openContainer) => ListTile(
         onTap: openContainer,
-        child: ListTile(
-          leading: const CircleAvatar(
-            backgroundColor: Colors.indigo,
-            child: Icon(Icons.person, color: Colors.white),
-          ),
-          title: Text(
-            userName,
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-          subtitle: Text("Views: $viewCount • AI Student"),
-          trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        leading: const CircleAvatar(
+          backgroundColor: Colors.indigo,
+          child: Icon(Icons.person, color: Colors.white),
         ),
+        title: Text(
+          userName,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Text("Views: $viewCount • AUK Student"),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
       ),
     );
   }

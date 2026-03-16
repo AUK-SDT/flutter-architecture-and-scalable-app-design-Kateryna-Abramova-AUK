@@ -26,10 +26,10 @@ class MyApp extends StatelessWidget {
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<HomePage> createState() => HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class HomePageState extends State<HomePage> {
   final List<CompanyEntity> companies = [
     FinanceCompany(
       name: 'Blackstone',
@@ -105,8 +105,7 @@ class _HomePageState extends State<HomePage> {
             ),
             const Divider(),
 
-            // UI Implementation for OOP List
-            ...companies.map((company) => _buildCompanyRow(company)).toList(),
+            ...companies.map((company) => buildCompanyRow(company)).toList(),
 
             const Divider(),
             Text(
@@ -119,7 +118,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildCompanyRow(CompanyEntity company) {
+  Widget buildCompanyRow(CompanyEntity company) {
     bool isFollowing = followedCompanies.contains(company.name);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -138,6 +137,8 @@ class _HomePageState extends State<HomePage> {
                 company.logoPath,
                 height: 45,
                 width: 90,
+                cacheHeight: 135,
+                cacheWidth: 240,
                 fit: BoxFit.contain,
               ),
             ),
