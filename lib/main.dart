@@ -66,7 +66,11 @@ class HomePageState extends State<HomePage> {
   int profileViews = 0;
   final List<String> followedCompanies = [];
 
-  void incrementViews() => setState(() => profileViews++);
+  void incrementViews() {
+    setState(() {
+      profileViews++;
+    });
+  }
 
   void toggleFollow(String name) {
     setState(() {
@@ -105,7 +109,7 @@ class HomePageState extends State<HomePage> {
             ),
             const Divider(),
 
-            ...companies.map((company) => buildCompanyRow(company)).toList(),
+            ...companies.map((company) => buildCompanyRow(company)),
 
             const Divider(),
             Text(
