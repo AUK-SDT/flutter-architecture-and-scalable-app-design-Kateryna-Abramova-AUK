@@ -15,7 +15,7 @@ class CompanyController extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Business Logic: Track applications
+  // Logic for updating application status.
   void applyToCompany(String name) {
     final index = _companies.indexWhere((c) => c.name == name);
     if (index != -1) {

@@ -2,6 +2,7 @@ import '../domain/company_entity.dart';
 
 class CompanyRepository {
   Future<List<Company>> getCompanies() async {
+    // Simulating data from an external API
     return [
       Company(
         name: 'Blackstone',
