@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../domain/company_entity.dart';
+import '../domain/company_model.dart';
 import '../data/company_repository.dart';
 
 class CompanyController extends ChangeNotifier {

@@ -23,7 +23,7 @@ class UserCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       openBuilder: (context, closeContainer) =>
-          UserDetailView(userName: userName),
+          _UserDetailView(userName: userName),
       closedBuilder: (context, openContainer) => ListTile(
         onTap: openContainer,
         leading: const CircleAvatar(
@@ -41,9 +41,9 @@ class UserCard extends StatelessWidget {
   }
 }
 
-class UserDetailView extends StatelessWidget {
+class _UserDetailView extends StatelessWidget {
   final String userName;
-  const UserDetailView({super.key, required this.userName});
+  const _UserDetailView({required this.userName});
 
   @override
   Widget build(BuildContext context) {

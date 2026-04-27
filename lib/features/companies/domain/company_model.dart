@@ -3,7 +3,7 @@ class Company {
   final String logoPath;
   final String linkedInUrl;
   final String category;
-  bool isApplied; // New state for application tracking
+  bool isApplied;
 
   Company({
     required this.name,

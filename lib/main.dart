@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'features/companies/presentation/company_controller.dart';
 import 'features/companies/presentation/applications_screen.dart';
-import 'user_card.dart'; // The component you provided earlier
+import 'features/companies/presentation/user_card.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 void main() => runApp(const MyApp());
@@ -35,7 +35,12 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _controller.init();
-    _controller.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -64,17 +69,26 @@ class _HomePageState extends State<HomePage> {
             onExpand: () => setState(() => _viewCount++),
           ),
           const SizedBox(height: 20),
-          ..._controller.companies.map(
-            (company) => ListTile(
-              title: Text(company.name),
-              subtitle: Text(company.category),
-              trailing: ElevatedButton(
-                onPressed: company.isApplied
-                    ? null
-                    : () => _controller.applyToCompany(company.name),
-                child: Text(company.isApplied ? "Applied" : "Apply"),
-              ),
-            ),
+          ListenableBuilder(
+            listenable: _controller,
+            builder: (context, child) {
+              return Column(
+                children: _controller.companies
+                    .map(
+                      (company) => ListTile(
+                        title: Text(company.name),
+                        subtitle: Text(company.category),
+                        trailing: ElevatedButton(
+                          onPressed: company.isApplied
+                              ? null
+                              : () => _controller.applyToCompany(company.name),
+                          child: Text(company.isApplied ? "Applied" : "Apply"),
+                        ),
+                      ),
+                    )
+                    .toList(),
+              );
+            },
           ),
         ],
       ),

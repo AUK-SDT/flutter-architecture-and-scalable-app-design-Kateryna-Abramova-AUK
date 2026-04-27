@@ -1,4 +1,4 @@
-import '../domain/company_entity.dart';
+import '../domain/company_model.dart';
 
 class CompanyRepository {
   Future<List<Company>> getCompanies() async {
